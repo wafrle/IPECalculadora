@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css"/>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="app">
+
+        <div class="panel-left">
+
+            <div class="app-tag">prestaciones · seguridad social</div>
+            <h1>Calculadora de Prestaciones</h1>
+
+            <div class="section-label">Prestación por desempleo</div>
+
+            <fieldset id="datos-desempleo">
+                <legend>Datos</legend>
+                <div class="inputs-grid">
+                    <div class="inputs-col">
+                        <div class="inputs-col-header">Importes (€)</div>
+                        <div class="input-row">
+                            <label class="data" for="suma-bccp" title="Suma de las Bases de Cotización por Contingencias Profesionales de los últimos 180 días">Suma BCCP últimos 180 días:</label>
+                            <input class="input-data" type="number" id="suma-bccp" name="suma_bccp">
+                            <span class="input-unit">€</span>
+                        </div>
+                    </div>
+                    <div class="inputs-col">
+                        <div class="inputs-col-header">Tiempo e Hijos</div>
+                        <div class="input-row">
+                            <label class="data" for="dias-cotizados">Días cotizados (últimos 6 años):</label>
+                            <input class="input-data" type="number" id="dias-cotizados" name="dias_cotizados">
+                            <span class="input-unit">días</span>
+                        </div>
+                        <div class="input-row">
+                            <label class="data" for="hijos">Hijos a cargo:</label>
+                            <input class="input-data" type="number" id="hijos" name="hijos" min="0" value="0">
+                            <span class="input-unit"></span>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="grupo-boton">
+                <button class="btn-calc" onclick="calcularPrestacionDesempleo()">Calcular PDC</button>
+                <button class="btn-clear" onclick="cleanDesempleo()">Limpiar PDC</button>
+            </div>
+
+
+            <div class="section-label">Incapacidad Temporal (IT)</div>
+
+            <fieldset>
+                <legend>Tipo</legend>
+                <div class="grupo-radio">
+                    <div class="radio-row">
+                        <input type="radio" id="comunes" name="tipo" value="comunes">
+                        <label for="comunes">Contingencias comunes</label>
+                    </div>
+                    <div class="radio-row">
+                        <input type="radio" id="profesionales" name="tipo" value="profesionales">
+                        <label for="profesionales">Contingencias profesionales</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset id="datos-comunes" style="display: none;">
+                <legend>Datos</legend>
+                <div class="inputs-grid">
+                    <div class="inputs-col">
+                        <div class="inputs-col-header">Importes (€)</div>
+                        <div class="input-row">
+                            <label class="data" for="bccc">BCCC mes anterior:</label>
+                            <input class="input-data" type="number" id="bccc" name="base_c_c">
+                            <span class="input-unit">€</span>
+                        </div>
+                    </div>
+                    <div class="inputs-col">
+                        <div class="inputs-col-header">Días</div>
+                        <div class="input-row">
+                            <label class="data" for="dias">Días cotizados mes anterior:</label>
+                            <input class="input-data" type="number" id="dias" name="dias_mes">
+                            <span class="input-unit">días</span>
+                        </div>
+                        <div class="input-row">
+                            <label class="data" for="total">Total días incapacidad:</label>
+                            <input class="input-data" type="number" id="total" name="dias_total">
+                            <span class="input-unit">días</span>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset id="datos-profesionales" style="display: none;">
+                <legend>Datos</legend>
+                <div class="inputs-grid">
+                    <div class="inputs-col">
+                        <div class="inputs-col-header">Importes (€)</div>
+                        <div class="input-row">
+                            <label class="data" for="bccp">BCCP mes anterior (sin horas):</label>
+                            <input class="input-data" type="number" id="bccp" name="base_c_p">
+                            <span class="input-unit">€</span>
+                        </div>
+                        <div class="input-row">
+                            <label class="data" for="horas-extra">Horas extra año natural anterior:</label>
+                            <input class="input-data" type="number" id="horas-extra" name="horas_extra">
+                            <span class="input-unit">€</span>
+                        </div>
+                    </div>
+                    <div class="inputs-col">
+                        <div class="inputs-col-header">Días</div>
+                        <div class="input-row">
+                            <label class="data" for="dias-prof">Días cotizados mes anterior:</label>
+                            <input class="input-data" type="number" id="dias-prof" name="dias_mes_prof">
+                            <span class="input-unit">días</span>
+                        </div>
+                        <div class="input-row">
+                            <label class="data" for="total-prof">Total días incapacidad:</label>
+                            <input class="input-data" type="number" id="total-prof" name="dias_total_prof">
+                            <span class="input-unit">días</span>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset id="requisito-comunes" style="display: none;">
+                <legend>Requisitos</legend>
+                <div class="grupo-radio">
+                    <div class="req-row">
+                        <input type="checkbox" id="alta" name="requisito" value="alta">
+                        <label for="alta">Está afiliada y en alta o en situación asimilada al alta.</label>
+                    </div>
+                    <div class="req-row">
+                        <input type="checkbox" id="cotiza" name="requisito" value="cotiza">
+                        <label for="cotiza">Ha cotizado al menos 180 días en los 5 años inmediatamente anteriores.</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="grupo-boton">
+                <button class="btn-calc" onclick="calcularPrestacionIT()">Calcular PIT</button>
+                <button class="btn-clear" onclick="cleanIT()">Limpiar PIT</button>
+            </div>
+
+            <div class="contenedor-fin">
+                2026 · Walid Frakchi Sekkouri · Luis Martínez López · 1ºDAM
+            </div>
+
+        </div><div class="panel-right">
+            <div class="console-header">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+                <span class="console-title">prestaciones — output</span>
+            </div>
+            <div id="resultadoIT"></div>
+        </div></div><script src="index.js"></script>
+</body>
+</html>

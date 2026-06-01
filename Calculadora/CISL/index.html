@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Calculadora ISL</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="index.css" />
+        <script
+            id="MathJax-script"
+            async
+            src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"
+        ></script>
+    </head>
+
+    <body>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <div class="app">
+            <div class="panel-left">
+                <div class="app-tag">indemnizaciones</div>
+                <h1>Calculadora de Indemnizaciones, Saldo y Liquidación</h1>
+
+                <div class="section-label">Extinción y Finiquito</div>
+
+                <fieldset id="fieldset-tipo-extincion">
+                    <legend>Tipo de Extinción</legend>
+                    <div class="input-row">
+                        <label class="data" for="causa-extincion"
+                            >Causa del fin de la relación:</label
+                        >
+                        <select id="causa-extincion" name="causa_extincion">
+                            <option value="" disabled selected>
+                                Selecciona una causa...
+                            </option>
+                            <optgroup label="Voluntad ambas partes">
+                                <option value="mutuo_acuerdo">
+                                    Mutuo acuerdo
+                                </option>
+                                <option value="causas_contractuales">
+                                    Causas contractuales
+                                </option>
+                                <option value="expiracion">
+                                    Expiración de contrato
+                                </option>
+                            </optgroup>
+                            <optgroup label="Voluntad del trabajador">
+                                <option value="dimision">Dimisión</option>
+                                <option value="extincion_causal">
+                                    Extinción causal
+                                </option>
+                                <option value="traslado">Traslado</option>
+                                <option value="modificacion_sustancial">
+                                    Modificación sustancial
+                                </option>
+                            </optgroup>
+                            <optgroup label="Voluntad de la empresa">
+                                <option value="despido_disciplinario">
+                                    Despido disciplinario
+                                </option>
+                                <option value="causas_objetivas">
+                                    Causas objetivas
+                                </option>
+                                <option value="despido_colectivo">
+                                    Despido colectivo
+                                </option>
+                                <option value="fuerza_mayor">
+                                    Fuerza mayor
+                                </option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <fieldset id="datos-extincion">
+                    <legend>Datos</legend>
+                    <div class="inputs-grid">
+                        <div class="inputs-col">
+                            <div class="inputs-col-header">
+                                Antigüedad y Tiempo
+                            </div>
+
+                            <div class="input-row">
+                                <label class="data" for="fecha-inicio"
+                                    >Fecha inicio:</label
+                                >
+                                <input
+                                    type="date"
+                                    id="fecha-inicio"
+                                    name="fecha_inicio"
+                                />
+                            </div>
+
+                            <div class="input-row">
+                                <label class="data" for="fecha-fin"
+                                    >Fecha fin:</label
+                                >
+                                <input
+                                    type="date"
+                                    id="fecha-fin"
+                                    name="fecha_fin"
+                                />
+                            </div>
+
+                            <div class="input-row">
+                                <label class="data" for="preaviso"
+                                    >Días preaviso incumplidos:</label
+                                >
+                                <input
+                                    type="number"
+                                    id="preaviso"
+                                    name="preaviso"
+                                    value="0"
+                                    min="0"
+                                />
+                                <span class="input-unit">días</span>
+                            </div>
+
+                            <div class="input-row">
+                                <label class="data" for="vacaciones"
+                                    >Vacaciones no disfrutadas:</label
+                                >
+                                <input
+                                    type="number"
+                                    id="vacaciones"
+                                    name="vacaciones"
+                                    min="0"
+                                    max="30"
+                                    step="0.5"
+                                />
+                                <span class="input-unit">días</span>
+                            </div>
+                        </div>
+
+                        <div class="inputs-col">
+                            <div class="inputs-col-header">
+                                Conceptos Salariales
+                            </div>
+
+                            <div class="input-row">
+                                <label class="data" for="salario"
+                                    >Salario base:</label
+                                >
+                                <input
+                                    type="number"
+                                    id="salario"
+                                    name="salario"
+                                    step="0.01"
+                                />
+                                <span class="input-unit">€</span>
+                            </div>
+
+                            <div class="input-row">
+                                <label class="data" for="paga-extra"
+                                    >Paga extraordinaria:</label
+                                >
+                                <input
+                                    type="number"
+                                    id="paga-extra"
+                                    name="paga_extra"
+                                    step="0.01"
+                                />
+                                <span class="input-unit">€</span>
+                            </div>
+
+                            <div class="input-row">
+                                <label class="data" for="numero-pagas"
+                                    >Número de pagas:</label
+                                >
+                                <input
+                                    type="number"
+                                    id="numero-pagas"
+                                    name="numero_pagas"
+                                    step="1"
+                                    min="0"
+                                />
+                                <span id="np-unit">_</span>
+                            </div>
+
+                            <div class="input-row input-row-prorrateo">
+                                <div class="req-row">
+                                    <label for="pagas-prorrateadas"
+                                        >Pagas extraordinarias
+                                        prorrateadas</label
+                                    >
+                                    <input
+                                        type="checkbox"
+                                        id="pagas-prorrateadas"
+                                        name="pagas_prorrateadas"
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="input-row input-row-devengo">
+                                <label class="data label-devengo"
+                                    >Devengo de la paga extraordinaria:</label
+                                >
+                                <div class="grupo-radio">
+                                    <div class="radio-row">
+                                        <input
+                                            type="radio"
+                                            id="devengo-anual"
+                                            name="devengo_extra"
+                                            value="anual"
+                                            checked
+                                        />
+                                        <label for="devengo-anual">Anual</label>
+                                    </div>
+                                    <div class="radio-row">
+                                        <input
+                                            type="radio"
+                                            id="devengo-semestral"
+                                            name="devengo_extra"
+                                            value="semestral"
+                                        />
+                                        <label for="devengo-semestral"
+                                            >Semestral</label
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="grupo-boton">
+                    <button class="btn-calc" onclick="calcularFiniquito()">
+                        Calcular
+                    </button>
+                    <button class="btn-clear" onclick="limpiarTodo()">
+                        Limpiar
+                    </button>
+                </div>
+
+                <div class="contenedor-fin">
+                    2026 · Walid Frakchi Sekkouri · Luis Martínez López · 1ºDAM
+                </div>
+            </div>
+            <div class="panel-right">
+                <div class="console-header">
+                    <div class="dot dot-r"></div>
+                    <div class="dot dot-y"></div>
+                    <div class="dot dot-g"></div>
+                    <span class="console-title">indemnizaciones — output</span>
+                </div>
+                <div id="result-panel"></div>
+            </div>
+        </div>
+        <script src="index.js"></script>
+    </body>
+</html>
