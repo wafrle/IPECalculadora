@@ -18,4 +18,7 @@ Accede a las calculadoras desde la página de GitHub Pages del proyecto.
 
 ## Enlaces
 
-Visita la página de GitHub Pages del proyecto para usar las calculadoras directamente.
+Lista de enlaces a cada página:
+
+* [Calculadora ISL](CISL)
+* [Calculadora CIT](CIT)
